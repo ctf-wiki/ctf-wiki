@@ -120,7 +120,7 @@ adb install debugjniso.apk
 
 ### 調試模式啓動app
 
-其次，我們需要以**調試模式啓動程序**，這樣，纔可以方便 IDA 來捕捉到相應的程序並對其進行 attach。
+其次，我們需要以**調試模式啓動程序**，這樣，才可以方便 IDA 來捕捉到相應的程序並對其進行 attach。
 
  ```shell
 adb shell am start -D -n packagename/.MainActivity

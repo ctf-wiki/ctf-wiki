@@ -85,7 +85,7 @@ FGKASLR 利用 gcc 的編譯選項 `-ffunction-sections` 把內核中不同的�
 	sections_size = num_sections;
 ```
 
-可以看到，只有同時滿足以下條件的節區纔會參與隨機化
+可以看到，只有同時滿足以下條件的節區才會參與隨機化
 
 - 節區名以 .text 開頭
 - section flags 中包含`SHF_ALLOC`

@@ -201,7 +201,7 @@ contract ZeroLottery {
 }
 ```
 
-可以觀察到題目合約在我們猜對或猜錯時收費不同，分別爲 1 ether 或 0.5 ether ，我們猜數時多給的錢會轉賬還給我們。結合智能合約收到轉賬時會調用 fallback 函數的知識點，假設每次使用 2 ether 去猜數，如果 fallback 函數收到 1.5 ether 就回滾。我們可以固定一個數字一直猜，只有猜對的交易纔會被確認。
+可以觀察到題目合約在我們猜對或猜錯時收費不同，分別爲 1 ether 或 0.5 ether ，我們猜數時多給的錢會轉賬還給我們。結合智能合約收到轉賬時會調用 fallback 函數的知識點，假設每次使用 2 ether 去猜數，如果 fallback 函數收到 1.5 ether 就回滾。我們可以固定一個數字一直猜，只有猜對的交易才會被確認。
 
 ```solidity
 function guess() public {

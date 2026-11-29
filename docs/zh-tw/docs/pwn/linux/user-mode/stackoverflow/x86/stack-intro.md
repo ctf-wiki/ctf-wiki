@@ -24,7 +24,7 @@
 - **x86**
     - **函數參數**在**函數返回地址**的上方
 - **x64**
-    - System V AMD64 ABI (Linux、FreeBSD、macOS 等採用)中前六個整型或指針參數依次保存在**RDI, RSI, RDX, RCX, R8 和 R9 寄存器**中，如果還有更多的參數的話纔會保存在棧上。
+    - System V AMD64 ABI (Linux、FreeBSD、macOS 等採用)中前六個整型或指針參數依次保存在**RDI, RSI, RDX, RCX, R8 和 R9 寄存器**中，如果還有更多的參數的話才會保存在棧上。
     - 內存地址不能大於 0x00007FFFFFFFFFFF，**6 個字節長度**，否則會拋出異常。
 
 ## 參考閱讀

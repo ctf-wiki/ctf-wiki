@@ -1,7 +1,7 @@
 # House of Rabbit
 
 ## 介紹
-House of rabbit是一種僞造堆塊的技術，早在2017年已經提出，但在最近兩個月纔在CTF比賽中出現。我們一般運用在fastbin attack中，因爲unsorted bin等其它的bin有更好的利用手段。
+House of rabbit是一種僞造堆塊的技術，早在2017年已經提出，但在最近兩個月才在CTF比賽中出現。我們一般運用在fastbin attack中，因爲unsorted bin等其它的bin有更好的利用手段。
 
 ## 原理
 我們知道，fastbin中會把相同的size的被釋放的堆塊用一個單向鏈表管理，分配的時候會檢查size是否合理，如果不合理程序就會異常退出。而house of rabbit就利用了在malloc consolidate的時候fastbin中的堆塊進行合併時size沒有進行檢查從而僞造一個假的堆塊，爲進一步的利用做準備。

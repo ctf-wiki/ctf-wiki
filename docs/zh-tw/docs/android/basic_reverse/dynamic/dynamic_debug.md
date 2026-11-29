@@ -5,7 +5,7 @@
 一般來說，Android 根據如下的順序來判斷一個應用是否可以被調試
 
 1.  檢測 boot.img 中的 ro.debuggable 是否爲1，爲 1 的話，手機中的任何應用均可以調試。
-2.  否則，檢測對應應用中 AndroidManifest.xml 中 \<application\>  元素中是否包含了android:debuggable="true"，如果有的話，纔會開啓調試支持。
+2.  否則，檢測對應應用中 AndroidManifest.xml 中 \<application\>  元素中是否包含了android:debuggable="true"，如果有的話，才會開啓調試支持。
 
 自然，我們也就有兩種方法來使得一個應用可以被調試
 

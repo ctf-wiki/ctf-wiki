@@ -44,7 +44,7 @@ contract jojo {
 }
 ```
 
-可以發現我們需要滿足 balanceOf[msg.sender] >= 100000 纔可以得到 flag。
+可以發現我們需要滿足 balanceOf[msg.sender] >= 100000 才可以得到 flag。
 
 題目中有空投函數，每次空投可以使 balance 增加 100。
 
