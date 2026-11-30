@@ -68,7 +68,7 @@ gcc 編譯指令中，`-m32` 指的是生成 32 位程序； `-fno-stack-protect
     NX:       NX enabled
     PIE:      No PIE (0x8048000)
 ```
-提到編譯時的 PIE 保護，Linux平臺下還有地址空間分佈隨機化（ASLR）的機制。簡單來說即使可執行文件開啓了 PIE 保護，還需要系統開啓 ASLR 纔會真正打亂基址，否則程序運行時依舊會在加載一個固定的基址上（不過和 No PIE 時基址不同）。我們可以通過修改 `/proc/sys/kernel/randomize_va_space` 來控制 ASLR 啓動與否，具體的選項有
+提到編譯時的 PIE 保護，Linux平臺下還有地址空間分佈隨機化（ASLR）的機制。簡單來說即使可執行文件開啓了 PIE 保護，還需要系統開啓 ASLR 才會真正打亂基址，否則程序運行時依舊會在加載一個固定的基址上（不過和 No PIE 時基址不同）。我們可以通過修改 `/proc/sys/kernel/randomize_va_space` 來控制 ASLR 啓動與否，具體的選項有
 
 - 0，關閉 ASLR，沒有隨機化。棧、堆、.so 的基地址每次都相同。
 - 1，普通的 ASLR。棧基地址、mmap基地址、.so加載基地址都將被隨機化，但是堆基地址沒有隨機化。
@@ -130,7 +130,7 @@ int vulnerable()
 0x14*'a'+'bbbb'+success_addr
 ```
 
-那麼，由於 gets 會讀到回車纔算結束，所以我們可以直接讀取所有的字符串，並且將 saved ebp 覆蓋爲 bbbb，將 retaddr 覆蓋爲 success_addr，即，此時的棧結構爲
+那麼，由於 gets 會讀到回車才算結束，所以我們可以直接讀取所有的字符串，並且將 saved ebp 覆蓋爲 bbbb，將 retaddr 覆蓋爲 success_addr，即，此時的棧結構爲
 
 ```text
                                            +-----------------+

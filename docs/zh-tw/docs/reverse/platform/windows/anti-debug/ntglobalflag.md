@@ -52,7 +52,7 @@ je being_debugged
 
 切記不要在沒有掩蓋其他位的情況下直接進行比較, 那樣會無法檢測到調試器.
 
-在`ExeCryptor`就有使用`NtGlobalFlag`來檢測調試器, 不過`NtGlobalFlag`的那3個標誌位只有當程序是`由調試器創建`, 而非`由調試器附加`上去的進程時, 纔會被設置.
+在`ExeCryptor`就有使用`NtGlobalFlag`來檢測調試器, 不過`NtGlobalFlag`的那3個標誌位只有當程序是`由調試器創建`, 而非`由調試器附加`上去的進程時, 才會被設置.
 
 ## 改變NtGlobalFlag初值
 

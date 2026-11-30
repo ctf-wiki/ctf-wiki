@@ -1142,14 +1142,14 @@ dump 就是輸出對應索引 chunk 的內容。
 
 ### 利用思路
 
-可以確定的是，我們主要有的漏洞就是任意長度堆溢出。由於該程序幾乎所有保護都開啓了，所以我們必須要有一些泄漏纔可以控制程序的流程。基本利用思路如下
+可以確定的是，我們主要有的漏洞就是任意長度堆溢出。由於該程序幾乎所有保護都開啓了，所以我們必須要有一些泄漏才可以控制程序的流程。基本利用思路如下
 
 - 利用 unsorted bin 地址泄漏 libc 基地址。
 - 利用 fastbin attack 將chunk 分配到 malloc_hook 附近。
 
 #### 泄漏 libc 基地址
 
-由於我們是希望使用 unsorted bin 來泄漏 libc 基地址，所以必須要有 chunk 可以被鏈接到 unsorted bin 中，所以該 chunk 不能使 fastbin chunk，也不能和 top chunk 相鄰。因爲前者會被添加到 fastbin 中，後者在不是fastbin 的情況下，會被合併到 top chunk 中。因此，我們這裏構造一個 small bin chunk。在將該 chunk 釋放到 unsorted bin 的同時，也需要讓另外一個正在使用的 chunk 可以同時指向該 chunk 的位置。這樣纔可以進行泄漏。具體設計如下
+由於我們是希望使用 unsorted bin 來泄漏 libc 基地址，所以必須要有 chunk 可以被鏈接到 unsorted bin 中，所以該 chunk 不能使 fastbin chunk，也不能和 top chunk 相鄰。因爲前者會被添加到 fastbin 中，後者在不是fastbin 的情況下，會被合併到 top chunk 中。因此，我們這裏構造一個 small bin chunk。在將該 chunk 釋放到 unsorted bin 的同時，也需要讓另外一個正在使用的 chunk 可以同時指向該 chunk 的位置。這樣才可以進行泄漏。具體設計如下
 
 ```Python
     # 1. leak libc base

@@ -1405,7 +1405,7 @@ unsigned __int64 __fastcall read_input(_BYTE *malloc_p, int sz)
 
 null-byte-overflow 漏洞的利用方法通過溢出覆蓋 prev_in_use 字節使得堆塊進行合併，然後使用僞造的 prev_size 字段使得合併時造成堆塊交叉。但是本題由於輸入函數無法輸入 NULL 字符，所以無法輸入 prev_size 爲 0x_00 的值，而堆塊分配大小是固定的，所以直接採用 null-byte-overflow 的方法無法進行利用，需要其他方法寫入 prev_size 。
 
-在沒有辦法手動寫入 prev_size ，但又必須使用 prev_size 纔可以進行利用的情況下，考慮使用系統寫入的 prev_size 。
+在沒有辦法手動寫入 prev_size ，但又必須使用 prev_size 才可以進行利用的情況下，考慮使用系統寫入的 prev_size 。
 
 方法爲：在 unsorted bin 合併時會寫入 prev_size，而該 prev_size 不會被輕易覆蓋（除非有新的 prev_size 需要寫入），所以可以利用該 prev_size 進行利用。
 

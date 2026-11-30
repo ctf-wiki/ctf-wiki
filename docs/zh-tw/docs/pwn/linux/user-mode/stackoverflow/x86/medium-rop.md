@@ -459,7 +459,7 @@ pop rdx; ret
 - strcmp(readable,bad)
 - strcmp(readable,readable)
 
-只有最後一種格式，程序纔會正常執行。
+只有最後一種格式，程序才會正常執行。
 
 **注**：在沒有PIE保護的時候，64位程序的ELF文件的0x400000處有7個非零字節。
 

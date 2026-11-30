@@ -81,7 +81,7 @@ EPT 方案雖然相比起影子頁表而言多了一層轉換，但是並不需�
 
 ### VPID：TLB 資源優化
 
-**Translation Lookaside Buffer**爲用以加快虛擬地址到物理地址轉換的**頁表項緩存**，當進行地址轉換時 CPU 首先會先查詢 TLB，TLB 根據虛擬地址查找是否存在對應的 cache，若 cache miss 了纔會查詢頁表。
+**Translation Lookaside Buffer**爲用以加快虛擬地址到物理地址轉換的**頁表項緩存**，當進行地址轉換時 CPU 首先會先查詢 TLB，TLB 根據虛擬地址查找是否存在對應的 cache，若 cache miss 了才會查詢頁表。
 
 由於 TLB 是與對應的頁表進行工作的，因此在切換頁表時 TLB 原有的內容就失效了，此時我們應當使用 `INVLPG` 使 TLB 失效，類似地，在 VM-Entry 與 VM-Exit 時 CPU 都會強制讓 TLB 失效，但這麼做仍存在一定的性能損耗。
 
