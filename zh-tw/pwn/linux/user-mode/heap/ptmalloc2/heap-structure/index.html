@@ -259,7 +259,7 @@
 <span class=cm>    /* Fastbins */</span>
 <span class=w>    </span><span class=n>mfastbinptr</span><span class=w> </span><span class=n>fastbinsY</span><span class=p>[</span><span class=w> </span><span class=n>NFASTBINS</span><span class=w> </span><span class=p>];</span>
 <span class=o>*/</span>
-</code></pre></div> <p>爲了更加高效地利用 fast bin，glibc 採用單向鏈表對其中的每個 bin 進行組織，並且<strong>每個 bin 採取 LIFO 策略</strong>，最近釋放的 chunk 會更早地被分配，所以會更加適合於局部性。也就是說，當用戶需要的 chunk 的大小小於 fastbin 的最大大小時， ptmalloc 會首先判斷 fastbin 中相應的 bin 中是否有對應大小的空閒塊，如果有的話，就會直接從這個 bin 中獲取 chunk。如果沒有的話，ptmalloc纔會做接下來的一系列操作。</p> <p>默認情況下（<strong>32位系統爲例</strong>）， fastbin 中默認支持最大的 chunk 的數據空間大小爲 64 字節。但是其可以支持的chunk的數據空間最大爲80字節。除此之外， fastbin 最多可以支持的 bin 的個數爲 10 個，從數據空間爲 8 字節開始一直到 80 字節（注意這裏說的是數據空間大小，也即除去 prev_size 和 size 字段部分的大小）定義如下</p> <div class=highlight><pre><span></span><code><span class=cp>#define NFASTBINS (fastbin_index(request2size(MAX_FAST_SIZE)) + 1)</span>
+</code></pre></div> <p>爲了更加高效地利用 fast bin，glibc 採用單向鏈表對其中的每個 bin 進行組織，並且<strong>每個 bin 採取 LIFO 策略</strong>，最近釋放的 chunk 會更早地被分配，所以會更加適合於局部性。也就是說，當用戶需要的 chunk 的大小小於 fastbin 的最大大小時， ptmalloc 會首先判斷 fastbin 中相應的 bin 中是否有對應大小的空閒塊，如果有的話，就會直接從這個 bin 中獲取 chunk。如果沒有的話，ptmalloc才會做接下來的一系列操作。</p> <p>默認情況下（<strong>32位系統爲例</strong>）， fastbin 中默認支持最大的 chunk 的數據空間大小爲 64 字節。但是其可以支持的chunk的數據空間最大爲80字節。除此之外， fastbin 最多可以支持的 bin 的個數爲 10 個，從數據空間爲 8 字節開始一直到 80 字節（注意這裏說的是數據空間大小，也即除去 prev_size 和 size 字段部分的大小）定義如下</p> <div class=highlight><pre><span></span><code><span class=cp>#define NFASTBINS (fastbin_index(request2size(MAX_FAST_SIZE)) + 1)</span>
 
 <span class=cp>#ifndef DEFAULT_MXFAST</span>
 <span class=cp>#define DEFAULT_MXFAST (64 * SIZE_SZ / 4)</span>
@@ -526,7 +526,7 @@ For 64 bit systems:
 <span class=w>    </span><span class=n>INTERNAL_SIZE_T</span><span class=w> </span><span class=n>system_mem</span><span class=p>;</span>
 <span class=w>    </span><span class=n>INTERNAL_SIZE_T</span><span class=w> </span><span class=n>max_system_mem</span><span class=p>;</span>
 <span class=p>};</span>
-</code></pre></div> <ul> <li> <p>__libc_lock_define(, mutex);</p> <ul> <li>該變量用於控制程序串行訪問同一個分配區，當一個線程獲取了分配區之後，其它線程要想訪問該分配區，就必須等待該線程分配完成後纔能夠使用。</li> </ul> </li> <li> <p>flags</p> <ul> <li>flags記錄了分配區的一些標誌，比如 bit0 記錄了分配區是否有 fast bin chunk ，bit1 標識分配區是否能返回連續的虛擬地址空間。具體如下</li> </ul> </li> </ul> <div class=highlight><pre><span></span><code><span class=cm>/*</span>
+</code></pre></div> <ul> <li> <p>__libc_lock_define(, mutex);</p> <ul> <li>該變量用於控制程序串行訪問同一個分配區，當一個線程獲取了分配區之後，其它線程要想訪問該分配區，就必須等待該線程分配完成後才能夠使用。</li> </ul> </li> <li> <p>flags</p> <ul> <li>flags記錄了分配區的一些標誌，比如 bit0 記錄了分配區是否有 fast bin chunk ，bit1 標識分配區是否能返回連續的虛擬地址空間。具體如下</li> </ul> </li> </ul> <div class=highlight><pre><span></span><code><span class=cm>/*</span>
 <span class=cm>   FASTCHUNKS_BIT held in max_fast indicates that there are probably</span>
 <span class=cm>   some fastbin chunks. It is set true on entering a chunk into any</span>
 <span class=cm>   fastbin, and cleared only in malloc_consolidate.</span>

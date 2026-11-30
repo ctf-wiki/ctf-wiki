@@ -551,7 +551,7 @@ datastore:<span class=w> </span>ELF<span class=w> </span><span class=m>64</span>
   return result;
 }
 </code></pre></div> <p>分配過程有：</p> <ol> <li>malloc(0x38) (結構體)</li> <li>getline (malloc 和 realloc)</li> <li>malloc(size) 可控大小</li> <li>讀入 size 字節內容</li> </ol> <p>更復雜的部分我們可以之後在看是否會用到，也就是在 put 中用到的關於 <code>free</code> 的部分</p> <p>對於刪除來說，這個函數比較複雜，就不再詳細解釋。事實上只需要知道他是按照 key 來進行刪除，key 則使用 <code>getline</code> 進行讀取，如果沒有該 key，則 <code>getline</code> 的部分不會被刪除，有的話，就依次 <code>free</code></p> <h3 id=_9>漏洞利用分析<a class=headerlink href=#_9 title="Permanent link">&para;</a></h3> <p>漏洞的位置在功能分析中已經指出來了，在 <code>getline</code> 當中，但是這個函數比較特殊的地方在於，它所分配的大小是逐漸增大的，通過可用大小乘二的方式增大，使用了 <code>realloc</code>，也就是說，我們想要觸發這個漏洞，就需要滿足特定大小的要求。</p> <p>根據分配過程，滿足的大小有：</p> <ul> <li>0x18</li> <li>0x38</li> <li>0x78</li> <li>0xf8</li> <li>0x1f8</li> <li>...</li> </ul> <p>這些大小都可以觸發溢出。</p> <p>現在我們就需要知道我們需要採用的具體利用方法了。首先 <code>off-by-one</code> 漏洞可以造成堆交叉，可以造成 libc 地址泄露，之後所要採用的利用方法，由於已經存在堆交叉，也就是可以形成 UAF ，可以使用 UAF 的常用方法。</p> <p>UAF 漏洞最簡單的方法當然是 fastbin attack 了，所以我採用了 fastbin attack。</p> <p>到這裏，我們就可以開始思考如何形成我們所需要的利用條件。<code>off-by-one</code>最終的效果是可以將一個釋放狀態的 smallbin chunk 或是 unsortedbin chunk 一直到被溢出 chunk 合併成一個大 chunk。也就是說：</p> <div class=highlight><pre><span></span><code>+------------+
-|            |  &lt;-- free 的 unsortedbin 或是 smallbin chunk （因爲此時 fd 和 bk 指向合法指針，纔能夠進行 unlink）
+|            |  &lt;-- free 的 unsortedbin 或是 smallbin chunk （因爲此時 fd 和 bk 指向合法指針，才能夠進行 unlink）
 +------------+
 |     ...    |  &lt;-- 任意 chunk
 +------------+
