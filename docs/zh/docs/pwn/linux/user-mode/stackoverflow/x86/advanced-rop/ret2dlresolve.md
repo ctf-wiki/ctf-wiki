@@ -3373,9 +3373,9 @@ uid=1000(iromise) gid=1000(iromise)...
 
 ## 参考
 
-1. http://pwn4.fun/2016/11/09/Return-to-dl-resolve/ ，深入浅出。
+1. https://web.archive.org/web/20190415114332/http://pwn4.fun/2016/11/09/Return-to-dl-resolve/ ，深入浅出。
 2. https://www.math1as.com/index.php/archives/341/
-3. https://veritas501.space/2017/10/07/ret2dl_resolve%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/
+3. https://web.archive.org/web/20191113052101/https://veritas501.space/2017/10/07/ret2dl_resolve%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/
 4. https://blog.csdn.net/seaaseesa/article/details/104478081
 5. https://github.com/pwning/public-writeup/blob/master/hitcon2015/pwn300-readable/writeup.md
 6. https://github.com/pwning/public-writeup/tree/master/hitcon2015/pwn200-blinkroot
